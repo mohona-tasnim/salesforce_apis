@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model leads {
+  ztime            DateTime? @db.Timestamp(6)
+  zutime           DateTime? @db.Timestamp(6)
+  zid              Int
+  xleadid          Int       @id @default(autoincrement())
+  xsalesmanid      String    @db.VarChar(50)
+  xsalesmanname    String?   @db.VarChar(100)
+  xshopaddress     String?   @db.VarChar(200)
+  xshopname        String?   @db.VarChar(100)
+  xlatitude        String?   @db.VarChar(20)
+  xlangitude       String?   @db.VarChar(20)
+  xmobile          String?   @db.VarChar(20)
+  xshopownername   String?   @db.VarChar(100)
+  xshopownernumber String?   @db.VarChar(20)
+  xshopowneremail  String?   @db.VarChar(30)
+  xshopownercity   String?   @db.VarChar(50)
+  xstate           String?   @db.VarChar(50)
+  xzip             String?   @db.VarChar(10)
+  xcountry         String?   @db.VarChar(50)
+  xtitle           String?   @db.VarChar(100)
+  xstatus          Int
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model salesman {
+  ztime       DateTime? @db.Timestamp(6)
+  zutime      DateTime? @db.Timestamp(6)
+  zid         Int
+  xsalesmanid String    @id @db.VarChar(50)
+  xshortname  String?   @db.VarChar(100)
+  xfullname   String?   @db.VarChar(100)
+  xemail      String?   @db.VarChar(50)
+  xphone      String?   @db.VarChar(20)
+  xmobile     String?   @db.VarChar(20)
+  xnid        String?   @db.VarChar(20)
+  xpassword   String?   @db.VarChar(150)
+  xaddress1   String?   @db.VarChar(200)
+  xaddress2   String?   @db.VarChar(200)
+  xcity       String?   @db.VarChar(50)
+  xstate      String?   @db.VarChar(50)
+  xzip        String?   @db.VarChar(10)
+  xcountry    String?   @db.VarChar(50)
+  xtitle      String?   @db.VarChar(50)
+  xstatus     Int
+}

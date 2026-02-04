@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <style>
+    body { font-family: Arial; margin:0; background:#f4f6f8; }
+    .sidebar {
+      width:220px; height:100vh; background:#222;
+      color:white; position:fixed; padding:20px;
+    }
+    .sidebar a { color:white; display:block; margin:15px 0; cursor:pointer; }
+    .main { margin-left:240px; padding:20px; }
+    .cards { display:flex; gap:15px; flex-wrap:wrap; }
+    .card {
+      background:white; padding:20px; width:200px;
+      box-shadow:0 0 5px #ccc;
+    }
+    table { background:white; width:100%; margin-top:20px; }
+    th, td { padding:10px; border-bottom:1px solid #ddd; }
+  </style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h3>Admin</h3>
+  <a>Dashboard</a>
+  <a onclick="logout()">Logout</a>
+</div>
+
+<div class="main">
+  <h2>Dashboard</h2>
+
+  <div class="cards">
+    <div class="card" id="sales">Total Sales</div>
+    <div class="card" id="leads">Total Leads</div>
+    <div class="card" id="paid">Paid</div>
+    <div class="card" id="due">Due</div>
+    <div class="card" id="orders">Orders</div>
+  </div>
+
+  <h3>Salesman Performance</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Salesman ID</th>
+        <th>Total Sales</th>
+        <th>Total Leads</th>
+      </tr>
+    </thead>
+    <tbody id="salesmanTable"></tbody>
+  </table>
+</div>
+
+<script>
+  //const token = localStorage.getItem('admin_token');
+  //if (!token) location.href = '/login';
+
+  /*fetch('/admin/dashboard-data', {
+    headers: { token }
+  })
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById('sales').innerText = 'Sales: ' + data.totalSales;
+    document.getElementById('leads').innerText = 'Leads: ' + data.totalLeads;
+    document.getElementById('paid').innerText = 'Paid: ' + data.paidAmount;
+    document.getElementById('due').innerText = 'Due: ' + data.dueAmount;
+    document.getElementById('orders').innerText = 'Orders: ' + data.totalOrders;
+
+    const table = document.getElementById('salesmanTable');
+    data.salesmanPerformance.forEach(s => {
+      table.innerHTML += `
+        <tr>
+          <td>${s.xsalesmanid}</td>
+          <td>${s._sum.total_sales || 0}</td>
+          <td>${s._sum.total_lead || 0}</td>
+        </tr>`;
+    });
+  });*/
+
+  function logout() {
+    localStorage.removeItem('admin_token');
+    location.href = '/login';
+  }
+ 
+</script>
+
+</body>
+</html>

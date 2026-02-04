@@ -1,0 +1,483 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model leads {
+  ztime            DateTime? @db.Timestamp(6)
+  zutime           DateTime? @db.Timestamp(6)
+  zid              Int
+  xleadid          Int       @id @default(autoincrement())
+  xsalesmanid      String    @db.VarChar(50)
+  xsalesmanname    String?   @db.VarChar(100)
+  xshopname        String?   @db.VarChar(100)
+  xshopaddress     String?   @db.VarChar(200)
+  xshoptype        String?   @db.VarChar(50)
+  xshopimg         String?   @db.VarChar(200)
+  xlatitude        String?   @db.VarChar(20)
+  xlongitude       String?   @db.VarChar(20)
+  xshopownername   String?   @db.VarChar(100)
+  xshopownernumber String?   @db.VarChar(20)
+  xshopowneremail  String?   @db.VarChar(30)
+  xstate           String?   @db.VarChar(50)
+  xcity            String?   @db.VarChar(50)
+  xzip             String?   @db.VarChar(10)
+  xcountry         String?   @db.VarChar(50)
+  xtitle           String?   @db.VarChar(100)
+  xstatus          Int
+  xempname         String?   @db.VarChar(100)
+  xempnumber       String?   @db.VarChar(20)
+  xempemail        String?   @db.VarChar(50)
+  xurl             String?   @db.VarChar(200)
+  xdesc            String?   @db.VarChar(200)
+  xregion          String?   @db.VarChar(100)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model salesman {
+  ztime       DateTime? @db.Timestamp(6)
+  zutime      DateTime? @db.Timestamp(6)
+  zid         Int
+  xsalesmanid String    @id @db.VarChar(50)
+  xshortname  String?   @db.VarChar(100)
+  xfullname   String?   @db.VarChar(100)
+  xemail      String?   @db.VarChar(50)
+  xphone      String?   @db.VarChar(20)
+  xmobile     String?   @db.VarChar(20)
+  xnid        String?   @db.VarChar(20)
+  xpassword   String?   @db.VarChar(150)
+  xaddress1   String?   @db.VarChar(200)
+  xaddress2   String?   @db.VarChar(200)
+  xcity       String?   @db.VarChar(50)
+  xstate      String?   @db.VarChar(50)
+  xzip        String?   @db.VarChar(10)
+  xcountry    String?   @db.VarChar(50)
+  xtitle      String?   @db.VarChar(50)
+  xstatus     Int
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model package_plans {
+  ztime              DateTime? @db.Timestamp(6)
+  zutime             DateTime? @db.Timestamp(6)
+  zid                Int
+  id                 Int       @id @default(autoincrement())
+  title              String    @db.VarChar(100)
+  price              Int
+  discount           Int?      @default(0)
+  items              Int
+  customers          Int
+  duration           String?   @db.VarChar(50)
+  duration_in_days   Int?      @default(0)
+  duration_in_months Int?      @default(0)
+  xstatus            Int
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model touch_shop {
+  ztime           DateTime  @db.Timestamp(6)
+  zutime          DateTime? @db.Timestamp(6)
+  zid             Int
+  xsalesmanid     String    @db.VarChar(50)
+  xleadid         Int
+  xcall           Boolean?  @default(false)
+  xemail          Boolean?  @default(false)
+  xlocation_visit Boolean?  @default(false)
+  xdocumentimg    String?   @db.VarChar(200)
+  xcontactname    String?   @db.VarChar(100)
+  xcontactmobile  String?   @db.VarChar(20)
+  xcontactemail   String?   @db.VarChar(100)
+  xfeedback       String?
+  xlatitude       String?   @db.VarChar(20)
+  xlangitude      String?   @db.VarChar(20)
+  xzip            String?   @db.VarChar(10)
+  xcountry        String?   @db.VarChar(50)
+  xstatus         String    @db.VarChar(20)
+
+  @@id([zid, xsalesmanid, xleadid, ztime])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model performance {
+  id             Int       @id @default(autoincrement())
+  ztime          DateTime? @db.Timestamp(6)
+  zutime         DateTime? @db.Timestamp(6)
+  zid            Int
+  xsalesmanid    String    @unique @db.VarChar(50)
+  target_in_days Int
+  lead_target    Int?      @default(0)
+  total_lead     Int?      @default(0)
+  sales_target   Decimal?  @default(0.00) @db.Decimal(10, 2)
+  total_sales    Decimal?  @default(0.00) @db.Decimal(10, 2)
+  own_target     Decimal?  @default(0.00) @db.Decimal(10, 2)
+  total_own      Decimal?  @default(0.00) @db.Decimal(10, 2)
+  xstatus        Int
+  xtotalamount   Decimal?  @db.Decimal(18, 2)
+  xpaidamount    Decimal?  @db.Decimal(18, 2)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model caitem {
+  ztime        DateTime? @db.Timestamp(6)
+  zutime       DateTime? @db.Timestamp(6)
+  zid          Int
+  xitem        String    @db.VarChar(100)
+  xalias       String?   @db.VarChar(100)
+  xitemnew     String?   @db.VarChar(100)
+  xitemold     String?   @db.VarChar(100)
+  xdrawing     String?   @db.VarChar(100)
+  xscode       String?   @db.VarChar(100)
+  xdesc        String?   @db.VarChar(500)
+  xlong        String?   @db.VarChar(4000)
+  xlinks       String?   @db.VarChar(500)
+  xgitem       String?   @db.VarChar(100)
+  xcitem       String?   @db.VarChar(100)
+  xcat         String?   @db.VarChar(100)
+  xcatsup      String?   @db.VarChar(100)
+  xpricecat    String?   @db.VarChar(100)
+  xtaxcat      String?   @db.VarChar(100)
+  xgrade       String?   @db.VarChar(50)
+  xduty        String?   @db.VarChar(100)
+  xorigin      String?   @db.VarChar(100)
+  xdiv         String?   @db.VarChar(100)
+  xwh          String?   @db.VarChar(100)
+  xsup         String?   @db.VarChar(100)
+  xtypeserial  String?   @db.VarChar(100)
+  xbatchman    String?   @db.VarChar(1)
+  xabc         String?   @db.VarChar(100)
+  xlife        Int?
+  xwtunit      Decimal?  @db.Decimal(18, 3)
+  xunitwt      String?   @db.VarChar(100)
+  xminordqty   Decimal?  @db.Decimal(18, 3)
+  xminordval   Decimal?  @db.Decimal(18, 2)
+  xordmult     Decimal?  @db.Decimal(18, 3)
+  xyield       Decimal?  @db.Decimal(18, 10)
+  xdtf         Int?
+  xptf         Int?
+  xleadf       Int?
+  xleadv       Int?
+  xleadt       Int?
+  xstdcost     Decimal?  @db.Decimal(18, 4)
+  xstdprice    Decimal?  @db.Decimal(18, 4)
+  xunitstk     String?   @db.VarChar(100)
+  xunitalt     String?   @db.VarChar(100)
+  xunitiss     String?   @db.VarChar(100)
+  xunitpck     String?   @db.VarChar(100)
+  xunitsta     String?   @db.VarChar(100)
+  xcfiss       Decimal?  @db.Decimal(18, 6)
+  xcfpck       Decimal?  @db.Decimal(18, 6)
+  xcfsta       Decimal?  @db.Decimal(18, 6)
+  xtypestk     String?   @db.VarChar(100)
+  xhide        String?   @db.Char(1)
+  xwtnet       Decimal?  @db.Decimal(18, 3)
+  xunitlen     String?   @db.VarChar(100)
+  xl           Decimal?  @db.Decimal(18, 3)
+  xw           Decimal?  @db.Decimal(18, 3)
+  xh           Decimal?  @db.Decimal(18, 3)
+  xdateeff     DateTime? @db.Date
+  xdateexp     DateTime? @db.Date
+  xnote        String?   @db.VarChar(1000)
+  xexcisecat   String?   @db.VarChar(100)
+  xbrand       String?   @db.VarChar(100)
+  xstoporder   String?   @db.VarChar(100)
+  xsplprice    Decimal?  @db.Decimal(18, 4)
+  xcatful      String?   @db.VarChar(100)
+  xmatrix      String?   @db.VarChar(1)
+  xcutpcs      String?   @db.VarChar(1)
+  xtypedim     String?   @db.VarChar(100)
+  xminprice    Decimal?  @db.Decimal(18, 4)
+  xenforce     String?   @db.VarChar(1)
+  xmargincost  Decimal?  @db.Decimal(5, 2)
+  xbarcode     String?   @db.VarChar(100)
+  xmultisel    Decimal?  @db.Decimal(18, 6)
+  xmultipur    Decimal?  @db.Decimal(18, 6)
+  xstrip       Decimal?  @db.Decimal(18, 3)
+  xloc         String?   @db.VarChar(100)
+  xteam        String?   @db.VarChar(100)
+  xcostfrt     Decimal?  @db.Decimal(18, 4)
+  xhours       Decimal?  @db.Decimal(18, 3)
+  xsalvage     Decimal?  @db.Decimal(18, 2)
+  xdepmethod   String?   @db.VarChar(100)
+  xlifeorunits Int?
+  xtypeitem    String?   @db.VarChar(100)
+  xmaxqty      Decimal?  @db.Decimal(18, 3)
+  xmodel       String?   @db.VarChar(100)
+  xyesno       String?   @db.VarChar(100)
+
+  @@id([zid, xitem])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model cacus {
+  ztime         DateTime? @db.Timestamp(6)
+  zutime        DateTime? @db.Timestamp(6)
+  zid           Int
+  xcus          String    @db.VarChar(100)
+  xshort        String?   @db.VarChar(100)
+  xorg          String?   @db.VarChar(100)
+  xadd1         String?   @db.VarChar(500)
+  xadd2         String?   @db.VarChar(500)
+  xcity         String?   @db.VarChar(100)
+  xstate        String?   @db.VarChar(100)
+  xzip          String?   @db.VarChar(100)
+  xcountry      String?   @db.VarChar(100)
+  xsalute       String?   @db.VarChar(100)
+  xfirst        String?   @db.VarChar(100)
+  xmiddle       String?   @db.VarChar(100)
+  xlast         String?   @db.VarChar(100)
+  xtitle        String?   @db.VarChar(100)
+  xemail        String?   @db.VarChar(100)
+  xphone        String?   @db.VarChar(40)
+  xmobile       String?   @db.VarChar(100)
+  xfax          String?   @db.VarChar(100)
+  xurl          String?   @db.VarChar(100)
+  xsalesmanid   String?   @db.VarChar(100)
+  xsalesmanname String?   @db.VarChar(100)
+  xshopname     String?   @db.VarChar(100)
+  xshopaddress  String?   @db.VarChar(200)
+  xshoptype     String?   @db.VarChar(50)
+  xshopimg      String?   @db.VarChar(100)
+  xlatitude     String?   @db.VarChar(20)
+  xlongitude    String?   @db.VarChar(20)
+  xtaxscope     String?   @db.VarChar(100)
+  xstatuscus    String?   @db.VarChar(100)
+  xcrlimit      Decimal?  @db.Decimal(18, 2)
+  xcreditr      String?   @db.VarChar(100)
+  xcrterms      Int?
+  xdisc         Decimal?  @db.Decimal(5, 2)
+  xagent        String?   @db.VarChar(100)
+  xcomm         Decimal?  @db.Decimal(5, 2)
+  xpayins       String?   @db.VarChar(1000)
+  xindustry     String?   @db.VarChar(100)
+  xdatecra      DateTime? @db.Date
+  xdateapp      DateTime? @db.Date
+  xdateexp      DateTime? @db.Date
+  xdatecorp     DateTime? @db.Date
+  xdatecre      DateTime? @db.Date
+  xdatefst      DateTime? @db.Date
+  xbilladd      String?   @db.VarChar(100)
+  xlicense      String?   @db.VarChar(100)
+  xtypebo       String?   @db.VarChar(100)
+  xeccnum       String?   @db.VarChar(100)
+  xeccrange     String?   @db.VarChar(100)
+  xeccdiv       String?   @db.VarChar(100)
+  xecccom       String?   @db.VarChar(100)
+  xvatnum       String?   @db.VarChar(100)
+  xcstnum       String?   @db.VarChar(100)
+  xpannum       String?   @db.VarChar(100)
+  xregoff       String?   @db.VarChar(100)
+  xmethodpay    String?   @db.VarChar(100)
+  xmethodship   String?   @db.VarChar(100)
+  xrem          String?   @db.VarChar(500)
+  xpoints       Decimal?  @db.Decimal(18, 2)
+  xaccdef       String?   @db.VarChar(100)
+  xlogo         String?   @db.VarChar(500)
+  xbin          String?   @db.VarChar(100)
+  xtlicense     String?   @db.VarChar(100)
+  xpassword     String?   @db.VarChar(150)
+  xstatus       Int
+
+  @@id([zid, xcus])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model opodt {
+  ztime       DateTime? @db.Timestamp(6)
+  zutime      DateTime? @db.Timestamp(6)
+  zid         Int
+  xordernum   String    @db.VarChar(100)
+  xroword     Int
+  xcode       String?   @db.VarChar(100)
+  xcodebasis  String?   @db.VarChar(100)
+  xitem       String?   @db.VarChar(100)
+  xvaldim     String?   @db.VarChar(500)
+  xdesc       String?   @db.VarChar(500)
+  xlong       String?   @db.VarChar(4000)
+  xlinks      String?   @db.VarChar(500)
+  xwh         String?   @db.VarChar(100)
+  xtypebo     String?   @db.VarChar(100)
+  xdropship   String?   @db.Char(6)
+  xunitsel    String?   @db.VarChar(100)
+  xcfsel      Decimal?  @db.Decimal(18, 6)
+  xcur        String?   @db.VarChar(100)
+  xrate       Decimal?  @db.Decimal(18, 4)
+  xratesys    Decimal?  @db.Decimal(18, 2)
+  xmargin     Decimal?  @db.Decimal(5, 2)
+  xmarginsys  Decimal?  @db.Decimal(18, 2)
+  xdisc       Decimal?  @db.Decimal(5, 2)
+  xdisc1      Decimal?  @db.Decimal(5, 2)
+  xdiscsys    Decimal?  @db.Decimal(18, 2)
+  xdisc1sys   Decimal?  @db.Decimal(18, 2)
+  xdiscf      Decimal?  @db.Decimal(18, 2)
+  xdiscfsys   Decimal?  @db.Decimal(18, 2)
+  xcomm       Decimal?  @db.Decimal(5, 2)
+  xcommsys    Decimal?  @db.Decimal(18, 2)
+  xexch       Decimal?  @db.Decimal(18, 10)
+  xpricebasis String?   @db.VarChar(100)
+  xcurprice   String?   @db.VarChar(100)
+  xexchsell   Decimal?  @db.Decimal(18, 10)
+  xprice      Decimal?  @db.Decimal(18, 4)
+  xdatereq    DateTime? @db.Date
+  xtaxcat     String?   @db.VarChar(100)
+  xcform      String?   @db.VarChar(10)
+  xtaxcode1   String?   @db.VarChar(100)
+  xtaxrate1   Decimal?  @db.Decimal(18, 4)
+  xtaxcode2   String?   @db.VarChar(100)
+  xtaxrate2   Decimal?  @db.Decimal(18, 4)
+  xtaxcode3   String?   @db.VarChar(100)
+  xtaxrate3   Decimal?  @db.Decimal(18, 4)
+  xtaxcode4   String?   @db.VarChar(100)
+  xtaxrate4   Decimal?  @db.Decimal(18, 4)
+  xtaxcode5   String?   @db.VarChar(100)
+  xtaxrate5   Decimal?  @db.Decimal(18, 4)
+  xnote       String?   @db.VarChar(1000)
+  xgitem      String?   @db.VarChar(100)
+  xpricecode  String?   @db.VarChar(100)
+  xcatful     String?   @db.VarChar(100)
+  xqtyset     Decimal?  @db.Decimal(18, 3)
+  xtypeentry  String?   @db.VarChar(100)
+  xgstinc     String?   @db.VarChar(1)
+  xrefcode    String?   @db.VarChar(100)
+  xmultisel   Decimal?  @db.Decimal(18, 6)
+  xtimesch    Int?
+  xdateeta    DateTime? @db.Date
+  xtypedet    String?   @db.VarChar(500)
+  xstr01      String?   @db.VarChar(100)
+  xrowjob     Int?
+  xstatus     Int
+
+  @@id([zid, xordernum])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model opord {
+  ztime          DateTime? @db.Timestamp(6)
+  zutime         DateTime? @db.Timestamp(6)
+  zid            Int
+  xordernum      String    @db.VarChar(100)
+  xdate          DateTime? @db.Date 
+  xcus           String?   @db.VarChar(100)
+  xcuspo         String?   @db.VarChar(100)
+  xdatecuspo     DateTime? @db.Date
+  xdiv           String?   @db.VarChar(100)
+  xsec           String?   @db.VarChar(100)
+  xproj          String?   @db.VarChar(100)
+  xflagord       String?   @db.VarChar(100)
+  xappamt        Decimal?  @db.Decimal(18, 2)
+  xappcode       String?   @db.VarChar(100)
+  xcur           String?   @db.VarChar(100)
+  xexch          Decimal?  @db.Decimal(18, 10)
+  xref           String?   @db.VarChar(500)
+  xhmsg          String?   @db.VarChar(2000)
+  xfmsg          String?   @db.VarChar(2000)
+  xnote          String?   @db.VarChar(1000)
+  xteam          String?   @db.VarChar(100)
+  xmember        String?   @db.VarChar(100)
+  xmanager       String?   @db.VarChar(100)
+  xinvrule       String?   @db.VarChar(100)
+  xquoteby       String?   @db.VarChar(100)
+  xopqotnum      String?   @db.VarChar(100)
+  xlocation      String?   @db.VarChar(100)
+  xdatestart     DateTime? @db.Date
+  xgstprint      String?   @db.VarChar(1)
+  xdateinc       DateTime? @db.Date
+  xpartial       String?   @db.VarChar(100)
+  xenduser       String?   @db.VarChar(100)
+  xlocinst       String?   @db.VarChar(100)
+  xamtinv        Decimal?  @db.Decimal(18, 2)
+  xsource        String?   @db.VarChar(100)
+  xnumper        Int?
+  xamtdep        Decimal?  @db.Decimal(18, 2)
+  xperdep        Decimal?  @db.Decimal(18, 2)
+  xtyperep       String?   @db.VarChar(100)
+  xnuminst       Int?
+  xratehp        Decimal?  @db.Decimal(18, 2)
+  xonbehalf      String?   @db.VarChar(100)
+  xtotprint      String?   @db.VarChar(100)
+  xstr01         String?   @db.VarChar(100)
+  xstr02         String?   @db.VarChar(100)
+  xstr03         String?   @db.VarChar(100)
+  xstr04         String?   @db.VarChar(100)
+  xstr05         String?   @db.VarChar(100)
+  xstr06         String?   @db.VarChar(100)
+  xstr07         String?   @db.VarChar(100)
+  xstr08         String?   @db.VarChar(100)
+  xstr09         String?   @db.VarChar(100)
+  xstr10         String?   @db.VarChar(100)
+  xvalue01       Decimal?  @db.Decimal(18, 2)
+  xvalue02       Decimal?  @db.Decimal(18, 2)
+  xvalue03       Decimal?  @db.Decimal(18, 2)
+  xvalue04       Decimal?  @db.Decimal(18, 2)
+  xvalue05       Decimal?  @db.Decimal(18, 2)
+  xqty01         Decimal?  @db.Decimal(18, 3)
+  xqty02         Decimal?  @db.Decimal(18, 3)
+  xqty03         Decimal?  @db.Decimal(18, 3)
+  xqty04         Decimal?  @db.Decimal(18, 3)
+  xqty05         Decimal?  @db.Decimal(18, 3)
+  xint01         Int?
+  xint02         Int?
+  xint03         Int?
+  xint04         Int?
+  xint05         Int?
+  xempnum        String?   @db.VarChar(100)
+  xfwh           String?   @db.VarChar(100)
+  xmodetransport String?   @db.VarChar(100)
+  xrolesm        String?   @db.VarChar(100)
+  xdedconv       Decimal?  @db.Decimal(18, 2)
+  xhrc1          String?   @db.VarChar(100)
+  xhrc2          String?   @db.VarChar(100)
+  xhrc3          String?   @db.VarChar(100)
+  xhrc4          String?   @db.VarChar(100)
+  xhrc5          String?   @db.VarChar(100)
+  xdatedel       DateTime? @db.Date
+  xtext          String?   @db.VarChar(20000)
+  xstatus        Int
+  @@unique([zid,  xordernum])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model collections {
+  xcollectionid  Int      @id @default(autoincrement())
+  zid            Int
+  xsalesmanid    String   @db.VarChar(50)
+  xcusid         String   @db.VarChar(50)
+  xordernum      String   @db.VarChar(50)
+
+  ztime          DateTime? @db.Timestamp(6)
+  zutime         DateTime? @db.Timestamp(6)
+  xsalesmanname  String?   @db.VarChar(100)
+  xsalesmanphone String?   @db.VarChar(20)
+  xcusname       String?   @db.VarChar(100)
+  xcusphone      String?   @db.VarChar(20)
+  xorderdate     DateTime? @db.Date
+  xorderitems    String?   @db.VarChar(500)
+  xtotalamount   Decimal   @db.Decimal(18, 2)
+  xpaidamount    Decimal   @db.Decimal(18, 2)
+  xdescription   String?   @db.VarChar(200)
+  xstatus        Int
+
+  @@unique([zid, xsalesmanid, xcusid, xordernum])
+}
+
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model sending_otp {
+  uid            Int      @id @default(autoincrement())
+  bzid           Int
+  ztime          DateTime? @db.Timestamp(6)
+  zutime         DateTime? @db.Timestamp(6)
+  sender_email   String?  @db.VarChar(100)
+  receiver_email String?  @db.VarChar(100)
+  otp            String   @db.VarChar(10)
+  message        String?  @db.VarChar(255)
+  status         Int
+
+  @@index([bzid])
+}
+
+
